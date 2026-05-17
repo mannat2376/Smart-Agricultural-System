@@ -1,0 +1,19 @@
+=== Smart Agricultural Crop Disease Classifier — Model Evaluation ===
+
+Dataset:          PlantVillage (Simulated Leaf Diseases)
+Architecture:     MobileNetV2 (Edge AI Optimised)
+Classes:          4 (Tomato_Healthy, Tomato_Early_Blight, Potato_Healthy, Potato_Late_Blight)
+
+Validation Accuracy: 100.00%
+
+Classification Report Details:
+                     precision    recall  f1-score   support
+
+     Tomato_Healthy       1.00      1.00      1.00        22
+Tomato_Early_Blight       1.00      1.00      1.00        21
+     Potato_Healthy       1.00      1.00      1.00        22
+ Potato_Late_Blight       1.00      1.00      1.00        31
+
+           accuracy                           1.00        96
+          macro avg       1.00      1.00      1.00        96
+       weighted avg       1.00      1.00      1.00        96
