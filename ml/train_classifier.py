@@ -16,6 +16,9 @@ import torchvision.models as models
 import torchvision.transforms as transforms
 import numpy as np
 from sklearn.metrics import classification_report, accuracy_score
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
 
 BASE_DIR   = "/Users/ayman/Desktop/Mannat's Projects/Smart-Agricultural-System"
 MODELS_DIR = os.path.join(BASE_DIR, "models")
@@ -115,6 +118,8 @@ def main():
     epochs = 6
     print(f"\n🚀 Training for {epochs} epochs on {device}...")
     
+    history = {"train_loss": [], "val_accuracy": []}
+    
     for epoch in range(1, epochs + 1):
         model.train()
         train_loss = 0.0
@@ -139,7 +144,10 @@ def main():
                 total += labels.size(0)
                 
         val_acc = correct / total
-        print(f"  Epoch {epoch}/{epochs} | Loss: {train_loss/len(train_loader):.4f} | Val Accuracy: {val_acc*100:.2f}%")
+        avg_loss = train_loss / len(train_loader)
+        history["train_loss"].append(avg_loss)
+        history["val_accuracy"].append(val_acc)
+        print(f"  Epoch {epoch}/{epochs} | Loss: {avg_loss:.4f} | Val Accuracy: {val_acc*100:.2f}%")
         
     # Evaluate final model
     model.eval()
@@ -180,6 +188,34 @@ def main():
         f.write(report)
         
     print(f"✅ Metrics saved to: {metrics_path}")
+    
+    # Save training history chart
+    plt.figure(figsize=(12, 5))
+    
+    # Loss subplot
+    plt.subplot(1, 2, 1)
+    plt.plot(range(1, epochs + 1), history["train_loss"], marker='o', color='#F44336', label='Training Loss')
+    plt.title('Training Loss Convergence')
+    plt.xlabel('Epoch')
+    plt.ylabel('Loss')
+    plt.grid(True, linestyle=':', alpha=0.6)
+    plt.legend()
+    
+    # Accuracy subplot
+    plt.subplot(1, 2, 2)
+    plt.plot(range(1, epochs + 1), [a * 100 for a in history["val_accuracy"]], marker='o', color='#4CAF50', label='Validation Accuracy')
+    plt.title('Validation Accuracy Progression')
+    plt.xlabel('Epoch')
+    plt.ylabel('Accuracy (%)')
+    plt.ylim(0, 105)
+    plt.grid(True, linestyle=':', alpha=0.6)
+    plt.legend()
+    
+    plt.tight_layout()
+    chart_path = os.path.join(MODELS_DIR, "training_history.png")
+    plt.savefig(chart_path, dpi=150)
+    plt.close()
+    print(f"✅ Training history chart saved to: {chart_path}")
     print("\nTRAINING PIPELINE COMPLETE ✅")
 
 if __name__ == "__main__":
